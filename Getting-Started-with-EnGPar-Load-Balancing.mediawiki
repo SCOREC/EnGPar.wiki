@@ -1,0 +1,16 @@
+=Steps=
+# Build and install PUMI and EnGPar
+# Initialize and Finalize
+# Construct the Ngraph from user data structure
+# Build and run a balancer
+# (Re)Partition the original data
+
+=Building and installing=
+
+=General API calls=
+
+=Construct the Ngraph=
+
+=Load Balancing=
+
+=Retrieving the partition=
