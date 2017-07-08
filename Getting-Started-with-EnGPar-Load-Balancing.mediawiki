@@ -13,12 +13,39 @@ The first two calls required to use EnGPar are an initialize routine and a final
   EnGPar_Initialize()
   EnGPar_Finalize()
 ```
-These two functions must be run in between the MPI_Init and MPI_Finalize calls and any further APIs used from EnGPar must be contained within these two calls.
+These two functions must be run in between the MPI_Init and MPI_Finalize calls and any further APIs used from EnGPar must be contained within these two calls. <br />
 
 If the target application uses a communicator outside of MPI_COMM_WORLD, one can call the following to switch all communicators used in EnGPar to the one given:
   PCU_Switch_Comm(new_communicator)
 
 =Construct the N-Graph=
+There are four functions required to construct an N-Graph. The first is a call to create an empty graph:
+  agi::Ngraph* g = createEmptyGraph();
+
+For the remaining three steps vectors must be filled with the appropriate data and passed into the N-graph to construct each part of the graph.
+
+==Constructing the vertices==
+The first set of data sets up the vertices and sets the type of edges to either traditional or hyperedges.  The function looks like the following: 
+  void constructVerts(bool isHG,std::vector<gid_t>& verts,std::vector<wgt_t>& weights)
+The first parameter is a boolean whether the graph uses hyperedges or not. The second is a list of globally unique ids for the vertices of the graph owned by the process. The final parameter is a list of weights of each vertex. If this list is provided as empty the weights will be uniformly assigned to 1.
+
+==Constructing the edges==
+The next set of data creates all of the adjacency between the vertices just constructed. This data is provided with the following function:
+  etype constructEdges(std::vector<gid_t>& edge_ids,std::vector<lid_t>& degs,std::vector<gid_t>& pins_to_verts);
+The first parameter is similar to the vertex array in the previous call. It provides a list of global ids of each of the edges. However this list will contain duplicated over the different processes for each edge that is on the boundary between parts. The second list is the number of vertices that each edge bounds. For a traditional graph this will be two for each edge, but in the case of hyperedges, this will differ for each edge. The final parameter is a list of each vertex the edges are bounded by. This should have as many entries as the sum of the degrees in the degs vector. It is important for the next step that all vertices including off process vertices are entered into the list of pins. This means that any edge on the boundary will have the same information on each process it exists on. 
+
+If the data being partitioned has more than one type of adjacency between the vertices, multiple edge types can be constructed by calling the constructEdges function once for each type of adjacency. The value returned by the function is an identifier for the edge type constructed and can be used to access that type of edge in the APIs for the N-Graph.
+
+==Constructing the layer of ghosts==
+The final set of data is to set up the layer of ghosting required by the N-Graph. To do this a mapping from global vertex id to the owner of that vertex for every vertex provided in the list of pins that is not locally owned. 
+  void constructGhosts(std::unordered_map<gid_t,part_t>& owns);
+
+In the future this system will be available for automatic construction in the cases when this information is not easily retrieved. <br />
+
+Once the graph has been constructed you can verify that the adjacency is correct by running the following function:
+  agi::checkValidity(g);
+
+==Examples==
 
 =Load Balancing=
 
