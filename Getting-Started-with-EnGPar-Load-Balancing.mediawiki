@@ -1,15 +1,24 @@
 =Steps=
 # Build and install PUMI and EnGPar
 # Initialize and Finalize
-# Construct the Ngraph from user data structure
+# Construct the N-Graph from user data structure
 # Build and run a balancer
 # (Re)Partition the original data
 
 =Building and installing=
 
 =General API calls=
+The first two calls required to use EnGPar are an initialize routine and a finalize routine:
+```
+  EnGPar_Initialize()
+  EnGPar_Finalize()
+```
+These two functions must be run in between the MPI_Init and MPI_Finalize calls and any further APIs used from EnGPar must be contained within these two calls.
 
-=Construct the Ngraph=
+If the target application uses a communicator outside of MPI_COMM_WORLD, one can call the following to switch all communicators used in EnGPar to the one given:
+  PCU_Switch_Comm(new_communicator)
+
+=Construct the N-Graph=
 
 =Load Balancing=
 
