@@ -45,8 +45,24 @@ In the future this system will be available for automatic construction in the ca
 Once the graph has been constructed you can verify that the adjacency is correct by running the following function:
   agi::checkValidity(g);
 
+Finally, after everything that is needed with the N-Graph is completed, the following function should be called to destroy the graph and clean up all its memory.
+  agi::destroyGraph(g)
+
 ==Examples==
 
 =Load Balancing=
+The general way to run EnGPar's load balancing procedures is in the following form:
+  agi::Balancer* balancer = engpar::callToBalancer(...)
+  balancer->balance(tolerance)
+
+If the goal is to balance out the vertices of the graph one can use the following function to construct a balancer that does so:
+  agi::Balancer* engpar::makeVtxBalancer(agi::Ngraph* g, double stepFactor=0.1,int verbosity=0);
+The first parameter is the graph. The second controls how much weight can be sent in a single iteration and the final is the level of output that EnGPar is to provide (the higher the value the more output).
+
+To have more control over how EnGPar balances the graph a general balancer can be constructed with the following calls:
+ engpar::Input* input = new engpar::Input(g);
+ agi::Balancer balancer = makeBalancer(input,verbosity);
+
+Various control mechanisms can be set in the input object in order to control many aspects of how EnGPar works. For more details see...
 
 =Retrieving the partition=
