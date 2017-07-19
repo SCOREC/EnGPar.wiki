@@ -66,3 +66,20 @@ To have more control over how EnGPar balances the graph a general balancer can b
 Various control mechanisms can be set in the input object in order to control many aspects of how EnGPar works. For more details see...
 
 =Retrieving the partition=
+To partition the original data after running the balancer of EnGPar, you can retrieve a mapping of the partition from the following call:
+  agi::PartitionMap* map = g->getPartition();
+This structure maps from the original global ids of the vertices to the new process they belong on such that every vertex that originally belonged on a part before partitioning will have an entry in the map that points to the new process that owns it. 
+
+The PartitionMap structure supports two methods of access. The first is if the original data supports random access via global id. This can be done with the following:
+  agi::PartitionMap::iterator itr;
+  for (itr=map->begin();itr!=map->end();itr++) {
+    agi::gid_t gid = map->first;
+    int new_owner = map->second;
+    ...
+  }
+The second method is if you cannot randomly access based on global id in which you can randomly access the PartitionMap's data given the id:
+  for(each data representing Ngraph vertices) {
+    //get gid of the data entry
+    int new_owner = map->at(data);
+    ...
+  }
