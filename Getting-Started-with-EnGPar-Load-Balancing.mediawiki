@@ -42,8 +42,7 @@ If the data being partitioned has more than one type of adjacency between the ve
 
 ==Constructing the layer of ghosts==
 The final set of data is to set up the layer of ghosting required by the N-Graph. To do this a mapping from global vertex id to the owner of that vertex for every vertex provided in the list of pins that is not locally owned. 
-  void constructGhosts(std::unordered_map<gid_t,
-                       part_t>& owns);
+  void constructGhosts(std::unordered_map<gid_t, part_t>& owns);
 In the future this system will be available for automatic construction in the cases when this information is not easily retrieved. <br />
 
 Once the graph has been constructed you can verify that the adjacency is correct by running the following function:
