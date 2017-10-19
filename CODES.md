@@ -28,6 +28,7 @@ We will be partitioning the graph resulting from the application mapped to the n
 - Can we use the messaging info (send/recv/allreduce/etc..) defined by an application trace (or a pre-defined comm pattern) to define work associated with LPs?  The assumption here is that this info is the only thing available a-priori to characterize the number of events each LP will have to process.
 - Does CODES support migrating LPs?
 - How are KPs defined?  If we assign LPs to MPI processes (the partition), will KPs be defined within each process or is something else done that will result in problems (i.e., a KP spread across multiple processes)?
+- How can we measure the imbalance of a partition in CODES?  Would the # of (forward) events processed by each MPI process make sense?  If so, we would define the imbalance as the `maximum(process events)/average(process events)` ?  Here the thinking is that we want to eliminate nodes that process a lot of events.  We may also want to look at the number of rollbacks a partition results in; i.e., a bad partition has lots of rollback.
 
 ## Build
 
