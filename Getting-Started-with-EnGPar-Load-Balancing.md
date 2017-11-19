@@ -9,7 +9,7 @@
 
 See README.md in the top level directory of the repo.
 
-=Initialization and Finalization=
+## Initialization and Finalization
 The first two calls required to use EnGPar are an initialize routine and a
 finalize routine:
 ```
@@ -33,7 +33,7 @@ call the following to switch all communicators used in EnGPar to the one given:
   call cengpar_setftncommunicator(communicator)
 ```
 
-=Construct the N-Graph=
+## Construct the N-Graph
 There are four functions required to construct an N-Graph. The first is a call
 to create an empty graph:
 ```
@@ -47,7 +47,7 @@ to create an empty graph:
 For the remaining three steps vectors must be filled with the appropriate data
 and passed into the N-graph to construct each part of the graph.
 
-==Constructing the vertices==
+### Constructing the vertices
 The first set of data sets up the vertices and sets the type of edges to either
 traditional or hyperedges.  The function looks like the following:
 
@@ -68,7 +68,7 @@ will be uniformly assigned to 1.  In the FORTRAN interface function `nverts`
 specifies the number of entries in the `verts` and `weights` lists, and `graph`
 is the opaque pointer to the Ngraph structure.
 
-==Constructing the edges==
+### Constructing the edges
 The next set of data creates the adjacencies between the vertices just
 constructed. This data is provided with the following function:
 ```
@@ -96,7 +96,7 @@ each type of adjacency.  The value returned by the function is
 an identifier for the edge type constructed and can be used to access that type
 of edge in the APIs for the N-Graph.
 
-==Constructing the layer of ghosts==
+### Constructing the layer of ghosts
 The final set of data to set up is the layer of ghost vertices required by the
 N-Graph. Specifically, for every vertex in the list of `pins` that is not locally
 owned the remote owner of that vertex is required.
@@ -129,9 +129,7 @@ memory.
   call cengpar_destroyGraph(graph);
 ```
 
-==Examples==
-
-=Load Balancing=
+### Load Balancing
 The general way to run EnGPar's load balancing procedures is in the following
 form:
 ```
@@ -170,7 +168,7 @@ following call:
   call cengpar_balanceVertices(graph, tol, stepfactor, verbosity);
 ```
 
-=Retrieving the partition=
+## Retrieving the partition
 After balancing the graph the resulting assignment of graph vertices to
 processors can be retrieved using the following call:
 ```
@@ -211,9 +209,9 @@ In FORTRAN,
 ```
 returns the list of global vertex ids, `verts`, and their new process assignment, `parts`.
 
-=Examples=
+## Examples
 
-==Vertex based partition of a mixed mesh==
+### Vertex based partition of a mixed mesh
 
 The figure above depicts a mixed mesh on two processes with a vertex-based
 partition.
