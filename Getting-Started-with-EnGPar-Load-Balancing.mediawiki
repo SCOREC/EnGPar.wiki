@@ -20,11 +20,11 @@ finalize routine:
   call cengpar_initialize()
   call cengpar_finalize()
 ```
-These two functions must be run in between the `MPI_Init` and `MPI_Finalize`
+These two functions must be run in between the <pre>MPI_Init</pre> and <pre>MPI_Finalize</pre>
 calls and any further APIs used from EnGPar must be contained within these two
 calls. <br />
 
-If the target application uses a communicator outside of `MPI_COMM_WORLD`, one can
+If the target application uses a communicator outside of <pre>MPI_COMM_WORLD</pre>, one can
 call the following to switch all communicators used in EnGPar to the one given:
 ```
   // C++
@@ -60,12 +60,12 @@ traditional or hyperedges.  The function looks like the following:
   call cengpar_constructVerts(graph, isHG, verts, weights, nverts)
 ```
 
-The `isHG` input argument indicates if the graph uses hyperedges (`true` or `1`)
-or not (`false` or `0`). The `verts` argument is a list of globally unique ids
-for the vertices of the graph owned by the process. The `weights` argument is a
+The <pre>isHG</pre> input argument indicates if the graph uses hyperedges (<pre>true</pre> or <pre>1</pre>)
+or not (<pre>false</pre> or <pre>0</pre>). The <pre>verts</pre> argument is a list of globally unique ids
+for the vertices of the graph owned by the process. The <pre>weights</pre> argument is a
 list of weights of each vertex. If this list is provided as empty the weights
-will be uniformly assigned to 1.  In the FORTRAN interface function `nverts`
-specifies the number of entries in the `verts` and `weights` lists, and `graph`
+will be uniformly assigned to 1.  In the FORTRAN interface function <pre>nverts</pre>
+specifies the number of entries in the <pre>verts</pre> and <pre>weights</pre> lists, and <pre>graph</pre>
 is the opaque pointer to the Ngraph structure.
 
 ==Constructing the edges==
@@ -80,25 +80,25 @@ constructed. This data is provided with the following function:
   // FORTRAN
   call cengpar_constructEdges(graph, edge_ids, degs, weights, pins, nedges, npins)
 ```
-The argument `edge_ids` is similar to the vertex array in the previous call; it
+The argument <pre>edge_ids</pre> is similar to the vertex array in the previous call; it
 provides a list of global edge ids. Unlike vertices though, a given edge id may appear
 on multiple processes if it is cut by the part boundary (i.e, it spans two or more parts).
-The argument `degs` is a list defining how many vertices (both, on- and
+The argument <pre>degs</pre> is a list defining how many vertices (both, on- and
 off-process) are incident to each edge.
 For a traditional graph the degree of each edge will be two. The degree of
-hyperedges is application dependant. The `pins` argument is the list of vertex
-global ids incident to each (hyper)edge.  The length of the `pins` list should
-be equal to the sum of degrees in the `degs` list.
+hyperedges is application dependant. The <pre>pins</pre> argument is the list of vertex
+global ids incident to each (hyper)edge.  The length of the <pre>pins</pre> list should
+be equal to the sum of degrees in the <pre>degs</pre> list.
 
 If there is more than one type of adjacency between the vertices, then multiple
-edge types can be constructed by calling the `constructEdges` function once for
+edge types can be constructed by calling the <pre>constructEdges</pre> function once for
 each type of adjacency.  The value returned by the function is
 an identifier for the edge type constructed and can be used to access that type
 of edge in the APIs for the N-Graph.
 
 ==Constructing the layer of ghosts==
 The final set of data to set up is the layer of ghost vertices required by the
-N-Graph. Specifically, for every vertex in the list of `pins` that is not locally
+N-Graph. Specifically, for every vertex in the list of <pre>pins</pre> that is not locally
 owned the remote owner of that vertex is required.
 ```
   // C++
@@ -107,8 +107,8 @@ owned the remote owner of that vertex is required.
   call cengpar_constructGhosts(graph, ghostverts, ghostowners, nghosts)
 ```
 In the C++ interface the association of a ghost vertex global id with the owner part is
-is defined by the `owns` map.  In the FORTRAN interface two lists, `ghostverts`
-and `ghostowners` of length `nghosts` define the association.
+is defined by the <pre>owns</pre> map.  In the FORTRAN interface two lists, <pre>ghostverts</pre>
+and <pre>ghostowners</pre> of length <pre>nghosts</pre> define the association.
 
 Once the graph has been constructed you can verify that the adjacency is correct
 by running the following function:
@@ -147,8 +147,8 @@ following function to construct a balancer that does so:
                                          double stepFactor=0.1,
                                          int verbosity=0);
 ```
-The first argument, `g`, is the graph. The second, `stepFactor`, controls how much
-weight can be sent in a single iteration, and the final, `verbosity`, is the level
+The first argument, <pre>g</pre>, is the graph. The second, <pre>stepFactor</pre>, controls how much
+weight can be sent in a single iteration, and the final, <pre>verbosity</pre>, is the level
 of output provided by EnGPar; the higher the value the more output.  Note that
 higher levels of verbosity can increase computation and communication costs.
 
@@ -160,7 +160,7 @@ be constructed with the following calls:
 ```
 
 Various control mechanisms can be set in the input object in order to control
-many aspects of how EnGPar works. See the header `partition/engpar_input.h` for more
+many aspects of how EnGPar works. See the header <pre>partition/engpar_input.h</pre> for more
 information.
 
 When using the FORTRAN interface, graph vertices can be balanced with the
@@ -177,12 +177,12 @@ processors can be retrieved using the following call:
   // C++
   agi::PartitionMap* map = g->getPartition();
 ```
-In C++, the returned `PartitionMap` maps from the vertex global ids to
+In C++, the returned <pre>PartitionMap</pre> maps from the vertex global ids to
 the communicator rank that they should be assigned.
 Every vertex that originally belonged on a part before partitioning will have an
 entry in the map.
 
-The `PartitionMap` structure supports two methods of access. The first provides an
+The <pre>PartitionMap</pre> structure supports two methods of access. The first provides an
 iterator to access the pairs of vertex global id to part info.  This works well for
 application data that supports random access via global id.
 ```
@@ -209,7 +209,7 @@ In FORTRAN,
   // FORTRAN
   call cengpar_getPartition(graph, verts, parts, nverts)
 ```
-returns the list of global vertex ids, `verts`, and their new process assignment, `parts`.
+returns the list of global vertex ids, <pre>verts</pre>, and their new process assignment, <pre>parts</pre>.
 
 =Examples=
 
@@ -217,17 +217,17 @@ returns the list of global vertex ids, `verts`, and their new process assignment
 
 The figure above depicts a mixed mesh on two processes with a vertex-based
 partition.
-There are six mesh elements labelled `a` through `f`.
+There are six mesh elements labelled <pre>a</pre> through <pre>f</pre>.
 Five of the elements are triangles and one is a quadrilateral.
-The eight mesh vertices are labelled `0` through `7`.
+The eight mesh vertices are labelled <pre>0</pre> through <pre>7</pre>.
 Mesh edges are not labelled.
 
 The mesh elements on each part are defined by the locally owned vertices, and
 the elements they are adjacent to.
-Vertices `0`, `1`, and `2` are owned by part 0, `P0`.  The remaining vertices
-are owned by part 1, `P1`.
-Due to this assignment of vertices, elements `c`, `b`, and `d` span the part
-boundary between `P0` and `P1` and exist on both parts.
+Vertices <pre>0</pre>, <pre></pre>, and <pre>2</pre> are owned by part 0, <pre>P0</pre>.  The remaining vertices
+are owned by part 1, <pre>P1</pre>.
+Due to this assignment of vertices, elements <pre>c</pre>, <pre>b</pre>, and <pre>d</pre> span the part
+boundary between <pre>P0</pre> and <pre>P1</pre> and exist on both parts.
 
 
 The lists shown to the right of the figure define the information needed to
@@ -235,23 +235,23 @@ create an Ngraph with hyperedges from this partitioned mesh.
 For each mesh vertex a graph vertex is created.
 Likewise, for each mesh element a hyperedge is created.
 
-Locally owned mesh vertices, and their weights, are defined by the `vertices`
-and `vtxWeights` lists.
+Locally owned mesh vertices, and their weights, are defined by the <pre>vertices</pre>
+and <pre>vtxWeights</pre> lists.
 For this example we assume that the graph vertices are uniformly weighted.
-Next, the  hyperedges, and their weights, are created via the `edges` and
-`edgeWeights` lists.
+Next, the  hyperedges, and their weights, are created via the <pre>edges</pre> and
+<pre>edgeWeights</pre> lists.
 In the figure a hyperedge is marked with a square.
-Note that the elements spanning the part boundary (`c`,`b`, and `d`) exist in
-the `edges` list of both `P0` and `P1`.
-The weights associated with each type of element are symbolically denoted as `t`
-and `q`, respectively.
+Note that the elements spanning the part boundary (<pre>c</pre>,<pre>b</pre>, and <pre>d</pre>) exist in
+the <pre>edges</pre> list of both <pre>P0</pre> and <pre>P1</pre>.
+The weights associated with each type of element are symbolically denoted as <pre>t</pre>
+and <pre>q</pre>, respectively.
 
 Additional information is needed to complete the definition of hyperedges from
 mesh elements and the vertices on their closure.
 First, the number of vertices on the closure of each element defines the degree
 of the hyperedges; i.e., degree(triangle)=3 and degree(quad)=4.
-Next, the list of vertices on the closure are listed in `pins`.
+Next, the list of vertices on the closure are listed in <pre>pins</pre>.
 In the figure a pin is depicted as an hashed edge between a hyperedge and a vertex.
-Finally, each non-local vertex that exists in the `pins` list is placed in the
-`ghostVertices` list along with its corresponding remote process id in the
-`ghostOwners` list.
+Finally, each non-local vertex that exists in the <pre>pins</pre> list is placed in the
+<pre>ghostVertices</pre> list along with its corresponding remote process id in the
+<pre>ghostOwners</pre> list.
