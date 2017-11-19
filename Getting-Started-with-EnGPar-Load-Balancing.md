@@ -129,7 +129,7 @@ memory.
   call cengpar_destroyGraph(graph);
 ```
 
-### Load Balancing
+## Load Balancing
 The general way to run EnGPar's load balancing procedures is in the following
 form:
 ```
