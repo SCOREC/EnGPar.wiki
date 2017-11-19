@@ -1,11 +1,17 @@
-## Steps
-* Build and install PUMI and EnGPar
-* Initialize and Finalize
-* Construct the N-Graph from user data structure
-* Build and run a balancer
-* (Re)Partition the original data
+## Contents
+[Building and Installing](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#building-and-installing)
 
-## Building and installing
+[Initialization and Finalization](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#initialization-and-finalization)
+
+[Construct the N-Graph](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#construct-the-n-graph)
+
+[Load Balancing](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#load-balancing)
+
+[Retrieving the Partition](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#retrieving-the-partition)
+
+[Examples](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#examples)
+
+## Building and Installing
 
 See README.md in the top level directory of the repo.
 
