@@ -213,6 +213,8 @@ returns the list of global vertex ids, `verts`, and their new process assignment
 
 ### Vertex based partition of a mixed mesh
 
+![mesh to hypergraph](https://github.com/SCOREC/EnGPar/wiki/meshToHypergraph.png)
+
 The figure above depicts a mixed mesh on two processes with a vertex-based
 partition.
 There are six mesh elements labelled `a` through `f`.
