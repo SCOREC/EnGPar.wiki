@@ -1,11 +1,11 @@
-=Steps=
-# Build and install PUMI and EnGPar
-# Initialize and Finalize
-# Construct the N-Graph from user data structure
-# Build and run a balancer
-# (Re)Partition the original data
+## Steps
+* Build and install PUMI and EnGPar
+* Initialize and Finalize
+* Construct the N-Graph from user data structure
+* Build and run a balancer
+* (Re)Partition the original data
 
-=Building and installing=
+## Building and installing
 
 See README.md in the top level directory of the repo.
 
