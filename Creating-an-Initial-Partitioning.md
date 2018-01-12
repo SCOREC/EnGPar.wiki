@@ -40,7 +40,7 @@ Then the split input structure will be created. This input takes in the N-graph,
 
 This call will setup the internal communicator used in EnGPar so it must be done before the next steps.
 
-After the input is created, the graph must be constructed on each of the original `s` parts. The other `t-s` parts should not construct anything beyond the initial `createEmptyGraph()` call. TO construct the graph see <INSERT WIKI PAGE ON GRAPH CONSTRUCTION>.
+After the input is created, the graph must be constructed on each of the original `s` parts. The other `t-s` parts should not construct anything beyond the initial `createEmptyGraph()` call. To construct the graph see [this page](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph)
 
 ## Splitting
 Once the graph is constructed you can call the split routine:
