@@ -26,9 +26,7 @@ call the following to switch all communicators used in EnGPar to the one given:
   call cengpar_setftncommunicator(communicator)
 ```
 
-To further utilize EnGPar see the following:
-
-<Insert link to constructing N-graph>
+To further utilize EnGPar for partitioning see the following:
 
 [Create an Initial Partition](https://github.com/SCOREC/EnGPar/wiki/Creating-an-Initial-Partitioning)
 
