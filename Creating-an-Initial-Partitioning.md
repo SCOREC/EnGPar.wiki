@@ -48,4 +48,6 @@ Once the graph is constructed you can call the split routine:
 ```
 
 where the split method is a defined value in EnGPar. Currently the only method available is engpar::GLOBAL_PARMETIS.
-This call will split and partition the N-graph from `s` to `t` parts. To get the new partition see <INSERT WIKI PAGE ON RETURNING THE PARTITION>. 
+This call will split and partition the N-graph from `s` to `t` parts. After running the split operation, the partition can be further improved by running a diffusive load balancer. To use this see <INSERT WIKI PAGE ON DIFFUSIVE LOAD BALANCING>.
+
+Finally to get the new partition see <INSERT WIKI PAGE ON RETURNING THE PARTITION>. 
