@@ -1,3 +1,5 @@
+##Necessary Includes
+
 ## Construct the N-Graph
 There are four functions required to construct an N-Graph. The first is a call
 to create an empty graph:
