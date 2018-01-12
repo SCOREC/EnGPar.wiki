@@ -25,6 +25,7 @@ To run the EnGPar split routine, some specific setup must be done to get correct
   int groupRank = rank%split_factor;
   MPI_Comm_split(T_Communicator,group,groupRank,&S_Communicator);
 ```
+Note if the graph will already be partitioned to `t` parts and you are just getting a better initial partition, then MPI_COMM_WORLD can be used and this step can be skipped.
 
 Once the communicator is setup. Each process must create an empty N-graph:
 ```
