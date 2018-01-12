@@ -57,6 +57,6 @@ To output some partition quality statistics, you can run the following:
 ```
 Note that every process in the communicator must run this. Before running the split this is the `s` communicator, but after the split it is the `t` communicator.
 
-After running the split operation, the partition can be further improved by running a diffusive load balancer. To use this see <INSERT WIKI PAGE ON DIFFUSIVE LOAD BALANCING>.
+After running the split operation, the partition can be further improved by running a diffusive load balancer. To use this see [Improving an Existing Partition](https://github.com/SCOREC/EnGPar/wiki/Improving-an-Existing-Partition).
 
 Finally to get the new partition see <INSERT WIKI PAGE ON RETURNING THE PARTITION>. 
