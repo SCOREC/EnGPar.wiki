@@ -1,8 +1,16 @@
 ## Contents
+[Design]()
+
+[Necessary Includes]()
+
+[Initial Setup]()
+
+[Splitting]()
 
 ## Design
 EnGPar supports creating a partition from a lower part count, `s`, to a larger part count, `t`. We will refer to this operation as splitting. The split operation can also be used to create an initial partitioning on a static part count.
 
+## Necessary Includes
 ## Initial Setup
 To run the EnGPar split routine, some specific setup must be done to get correct results. First, the application must create an MPI Communicator that contains the processes which represent the initial ranks in one group and all other ranks in a different group. Below is an example of creating this communicator. `split_factor` is the expansion factor to go from `s` parts to `t` parts or more simply it is equal to `t/s`.
 
@@ -28,3 +36,10 @@ This call will setup the internal communicator used in EnGPar so it must be done
 After the input is created, the graph must be constructed on each of the original `s` parts. The other `t-s` parts should not construct anything beyond the initial `createEmptyGraph()` call. TO construct the graph see <INSERT WIKI PAGE ON GRAPH CONSTRUCTION>.
 
 ## Splitting
+Once the graph is constructed you can call the split routine:
+```
+  engpar::split(input_s,SPLIT_METHOD)
+```
+
+where the split method is a defined value in EnGPar. Currently the only method available is engpar::GLOBAL_PARMETIS.
+This call will split and partition the N-graph from `s` to `t` parts. To get the new partition see <INSERT WIKI PAGE ON RETURNING THE PARTITION>. 
