@@ -59,4 +59,4 @@ Note that every process in the communicator must run this. Before running the sp
 
 After running the split operation, the partition can be further improved by running a diffusive load balancer. To use this see [Improving an Existing Partition](https://github.com/SCOREC/EnGPar/wiki/Improving-an-Existing-Partition).
 
-Finally to get the new partition see <INSERT WIKI PAGE ON RETURNING THE PARTITION>. 
+Finally to get the new partition see [Retrieving the Partition](https://github.com/SCOREC/EnGPar/wiki/Retrieving-the-Partition).
