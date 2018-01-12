@@ -11,6 +11,12 @@
 EnGPar supports creating a partition from a lower part count, `s`, to a larger part count, `t`. We will refer to this operation as splitting. The split operation can also be used to create an initial partitioning on a static part count.
 
 ## Necessary Includes
+For the following operations these c++ headers must be included:
+```
+  #include <engpar.h>
+  #include <engpar_split.h>
+```
+
 ## Initial Setup
 To run the EnGPar split routine, some specific setup must be done to get correct results. First, the application must create an MPI Communicator that contains the processes which represent the initial ranks in one group and all other ranks in a different group. Below is an example of creating this communicator. `split_factor` is the expansion factor to go from `s` parts to `t` parts or more simply it is equal to `t/s`.
 
