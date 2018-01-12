@@ -5,7 +5,7 @@
 
 [Initial Setup](https://github.com/SCOREC/EnGPar/wiki/Creating-an-Initial-Partitioning#initial-setup)
 
-[Splitting](https://github.com/SCOREC/EnGPar/wiki/Creating-an-Initial-Partitioning#setup)
+[Splitting](https://github.com/SCOREC/EnGPar/wiki/Creating-an-Initial-Partitioning#splitting)
 
 ## Design
 EnGPar supports creating a partition from a lower part count, `s`, to a larger part count, `t`. We will refer to this operation as splitting. The split operation can also be used to create an initial partitioning on a static part count.
