@@ -12,15 +12,15 @@ To run the EnGPar split routine, some specific setup must be done to get correct
   MPI_Comm_split(MPI_COMM_WORLD,group,groupRank,&newComm);
 ```
 
-Once the communicator is setup. Each process must create an empty Ngraph:
+Once the communicator is setup. Each process must create an empty N-graph:
 ```
   agi::Ngraph* g = agi::createEmptyGraph();
 ```
 
-Then the split input structure will be created. This input takes in the Ngraph, the new communicator, old communicator, a flag which is true if the part is one of the `s` parts, the `split_factor`, and the imbalance tolerance for the graph vertices:
+Then the split input structure will be created. This input takes in the N-graph, the new communicator, old communicator, a flag which is true if the part is one of the `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used:
 ```
   engpar::Input* input_split = engpar::createSplitInput(graph,newCommunicator,oldCommunicator, isPartOfS,
-                                                        split_factor, tolerance);
+                                                        split_factor, tolerance, edge_type);
 ```
 
 This call will setup the internal communicator used in EnGPar so it must be done before the next steps.
