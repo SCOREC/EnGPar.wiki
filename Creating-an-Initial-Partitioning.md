@@ -23,7 +23,7 @@ To run the EnGPar split routine, some specific setup must be done to get correct
 ```
   int group = rank%split_factor!=0;
   int groupRank = rank%split_factor;
-  MPI_Comm_split(MPI_COMM_WORLD,group,groupRank,&newComm);
+  MPI_Comm_split(T_Communicator,group,groupRank,&S_Communicator);
 ```
 
 Once the communicator is setup. Each process must create an empty N-graph:
@@ -31,9 +31,9 @@ Once the communicator is setup. Each process must create an empty N-graph:
   agi::Ngraph* g = agi::createEmptyGraph();
 ```
 
-Then the split input structure will be created. This input takes in the N-graph, the new communicator, old communicator, a flag which is true if the part is one of the `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used:
+Then the split input structure will be created. This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used:
 ```
-  engpar::Input* input_split = engpar::createSplitInput(graph,newCommunicator,oldCommunicator, isPartOfS,
+  engpar::Input* input_split = engpar::createSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
                                                         split_factor, tolerance, edge_type);
 ```
 
