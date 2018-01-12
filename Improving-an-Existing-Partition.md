@@ -1,4 +1,7 @@
 ## Contents
+[Necessary Includes](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#necessary-includes)
+
+[Getting Started](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#getting-started)
 
 [Load Balancing](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#load-balancing)
 
@@ -9,6 +12,7 @@
 ## Necessary Includes
 
 ## Getting Started
+To use EnGPar's different algorithms, first the application must construct an N-graph from the user's data. To do this see [Constructing the N-graph](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph).
 
 ## Load Balancing
 The general way to run EnGPar's load balancing procedures is in the following
