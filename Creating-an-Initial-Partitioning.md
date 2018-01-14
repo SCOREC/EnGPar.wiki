@@ -7,6 +7,8 @@
 
 [Splitting](https://github.com/SCOREC/EnGPar/wiki/Creating-an-Initial-Partitioning#splitting)
 
+[Example](https://github.com/SCOREC/EnGPar/wiki/Creating-an-Initial-Partitioning#example)
+
 ## Design
 EnGPar supports creating a partition from a lower part count, `s`, to a larger part count, `t`. We will refer to this operation as splitting. The split operation can also be used to create an initial partitioning on a static part count.
 
@@ -60,3 +62,7 @@ Note that every process in the communicator must run this. Before running the sp
 After running the split operation, the partition can be further improved by running a diffusive load balancer. To use this see [Improving an Existing Partition](https://github.com/SCOREC/EnGPar/wiki/Improving-an-Existing-Partition).
 
 Finally to get the new partition see [Retrieving the Partition](https://github.com/SCOREC/EnGPar/wiki/Retrieving-the-Partition).
+
+## Example
+
+An example of using the split routine can be found [here](https://github.com/SCOREC/EnGPar/blob/master/test/split.cpp)
