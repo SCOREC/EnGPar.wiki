@@ -3,6 +3,10 @@
 See README.md in the top level directory of the repo.
 
 ## Necessary Includes
+```
+  #include <engpar_support.h>
+  #include <PCU.h>
+```
 
 ## Initialization and Finalization
 The first two calls required to use EnGPar are an initialize routine and a
