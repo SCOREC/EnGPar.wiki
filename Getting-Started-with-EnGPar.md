@@ -36,4 +36,4 @@ To further utilize EnGPar for partitioning see the following:
 
 [Create an Initial Partition](https://github.com/SCOREC/EnGPar/wiki/Creating-an-Initial-Partitioning)
 
-[Improve a Partition](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing)
+[Improve a Partition](https://github.com/SCOREC/EnGPar/wiki/Improving-an-Existing-Partition)
