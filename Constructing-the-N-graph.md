@@ -95,3 +95,52 @@ memory.
   // FORTRAN
   call cengpar_destroyGraph(graph);
 ```
+
+
+## Examples
+
+### Vertex based partition of a mixed mesh
+
+[<img src="https://github.com/SCOREC/EnGPar/wiki/meshToHypergraph.png">](https://github.com/SCOREC/EnGPar/wiki/meshToHypergraph.png)
+
+
+The figure above depicts a mixed mesh on two processes with a vertex-based
+partition.
+There are six mesh elements labelled `a` through `f`.
+Five of the elements are triangles and one is a quadrilateral.
+The eight mesh vertices are labelled `0` through `7`.
+Mesh edges are not labelled.
+
+The mesh elements on each part are defined by the locally owned vertices, and
+the elements they are adjacent to.
+Vertices `0`, `1`, and `2` are owned by part 0, `P0`.  The remaining vertices
+are owned by part 1, `P1`.
+Due to this assignment of vertices, elements `c`, `b`, and `d` span the part
+boundary between `P0` and `P1` and exist on both parts.
+
+
+The lists shown to the right of the figure define the information needed to
+create an Ngraph with hyperedges from this partitioned mesh.
+For each mesh vertex a graph vertex is created.
+Likewise, for each mesh element a hyperedge is created.
+
+Locally owned mesh vertices, and their weights, are defined by the `vertices`
+and `vtxWeights` lists.
+For this example we assume that the graph vertices are uniformly weighted.
+Next, the  hyperedges, and their weights, are created via the `edges` and
+`edgeWeights` lists.
+In the figure a hyperedge is marked with a square.
+Note that the elements spanning the part boundary (`c`,`b`, and `d`) exist in
+the `edges` list of both `P0` and `P1`.
+The weights associated with each type of element are symbolically denoted as `t`
+and `q`, respectively.
+
+Additional information is needed to complete the definition of hyperedges from
+mesh elements and the vertices on their closure.
+First, the number of vertices on the closure of each element defines the degree
+of the hyperedges; i.e., degree(triangle)=3 and degree(quad)=4.
+Next, the list of vertices on the closure are listed in `pins`.
+In the figure a pin is depicted as an hashed edge between a hyperedge and a vertex.
+Finally, each non-local vertex that exists in the `pins` list is placed in the
+`ghostVertices` list along with its corresponding remote process id in the
+`ghostOwners` list.
