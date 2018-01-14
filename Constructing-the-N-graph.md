@@ -1,3 +1,17 @@
+## Contents
+
+[Necessary Includes](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#necessary-includes)
+
+[Construct the N-graph](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#construct-the-n-graph)
+
+[Construct the vertices](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#construct-the-vertices)
+
+[Construct the edges](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#construct-the-edges)
+
+[Construct the layer of ghosts](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#construct-the-layer-of-ghosts)
+
+[Examples](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#examples)
+
 ## Necessary Includes
 
 ## Construct the N-Graph
@@ -14,7 +28,7 @@ to create an empty graph:
 For the remaining three steps vectors must be filled with the appropriate data
 and passed into the N-graph to construct each part of the graph.
 
-### Constructing the vertices
+### Construct the vertices
 The first set of data sets up the vertices and sets the type of edges to either
 traditional or hyperedges.  The function looks like the following:
 
@@ -35,7 +49,7 @@ will be uniformly assigned to 1.  In the FORTRAN interface function `nverts`
 specifies the number of entries in the `verts` and `weights` lists, and `graph`
 is the opaque pointer to the Ngraph structure.
 
-### Constructing the edges
+### Construct the edges
 The next set of data creates the adjacencies between the vertices just
 constructed. This data is provided with the following function:
 ```
@@ -63,7 +77,7 @@ each type of adjacency.  The value returned by the function is
 an identifier for the edge type constructed and can be used to access that type
 of edge in the APIs for the N-Graph.
 
-### Constructing the layer of ghosts
+### Construct the layer of ghosts
 The final set of data to set up is the layer of ghost vertices required by the
 N-Graph. Specifically, for every vertex in the list of `pins` that is not locally
 owned the remote owner of that vertex is required.
