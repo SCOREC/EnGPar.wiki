@@ -6,7 +6,10 @@
 [Load Balancing](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#load-balancing)
 
 ## Necessary Includes
-
+```
+  #include <engpar.h>
+  #include <engpar_input.h>
+```
 ## Getting Started
 To use EnGPar's different algorithms, first the application must construct an N-graph from the user's data. To do this see [Constructing the N-graph](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph).
 
