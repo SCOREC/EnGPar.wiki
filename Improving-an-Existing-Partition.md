@@ -34,13 +34,13 @@ higher levels of verbosity can increase computation and communication costs.
 To have more control over how EnGPar balances the graph a general balancer can
 be constructed with the following calls:
 ```
- engpar::Input* input = new engpar::Input(g);
- ai::Balancer balancer = makeBalancer(input,verbosity);
+ engpar::Input* input = engpar::createDiffusiveInput(graph,stepFactor);
+ //Add a priority for each dimension that needs balancing  
+ input->addPriority(edge_type,imbalance_tol);
+ agi::Balancer balancer = makeBalancer(input,verbosity);
 ```
 
-Various control mechanisms can be set in the input object in order to control
-many aspects of how EnGPar works. See the header `partition/engpar_input.h` for more
-information.
+The `addPriority` function allows you to specify what level each dimension should be balanced. Multiple calls to the function will cause EnGPar to balance the different dimensions in the order the calls are given. Passing an edge_type of -1 to the function will add the graph vertices as a priority.
 
 When using the FORTRAN interface, graph vertices can be balanced with the
 following call:
