@@ -34,7 +34,7 @@ Once the communicator is setup. Each process must create an empty N-graph:
   agi::Ngraph* g = agi::createEmptyGraph();
 ```
 
-Then the split input structure will be created. This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used:
+Next, the split input structure will be created. This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used:
 ```
   engpar::Input* input_split = engpar::createSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
                                                         split_factor, tolerance, edge_type);
