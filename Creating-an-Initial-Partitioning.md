@@ -10,7 +10,7 @@
 [Example](https://github.com/SCOREC/EnGPar/wiki/Creating-an-Initial-Partitioning#example)
 
 ## Design
-EnGPar supports creating a partition from a lower part count, `s`, to a larger part count, `t`. We will refer to this operation as splitting. The split operation can also be used to create an initial partitioning on a static part count.
+EnGPar supports creating a partition from a lower part count, `s`, to a larger part count, `t`. We will refer to this operation as splitting. The split operation can also be used to repartition an existing partition on `t` parts.
 
 ## Necessary Includes
 For the following operations these c++ headers must be included:
@@ -27,14 +27,14 @@ To run the EnGPar split routine, some specific setup must be done to get correct
   int groupRank = rank%split_factor;
   MPI_Comm_split(T_Communicator,group,groupRank,&S_Communicator);
 ```
-Note if the graph will already be partitioned to `t` parts and you are just getting a better initial partition, then MPI_COMM_WORLD can be used and this step can be skipped.
+Note if the graph is already be partitioned to `t` parts and you want a better initial partition, then MPI_COMM_WORLD can be used as the `S_Communicator` and the above step can be skipped.
 
 Once the communicator is setup. Each process must create an empty N-graph:
 ```
   agi::Ngraph* g = agi::createEmptyGraph();
 ```
 
-Next, the split input structure will be created. This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used:
+Next, the split input structure will be created. This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used. The `edge_type` is a number >=0 that represents which set of edges you want to use. The first set of edges you create will be 0, second will be 1, etc.
 ```
   engpar::Input* input_split = engpar::createSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
                                                         split_factor, tolerance, edge_type);
@@ -57,7 +57,7 @@ To output some partition quality statistics, you can run the following:
 ```
   engpar::evaluatePartition(graph);
 ```
-Note that every process in the communicator must run this. Before running the split this is the `s` communicator, but after the split it is the `t` communicator.
+Note that this call is a collective operation that uses the active communicator. Before running the split this is the `s` communicator, but after the split it is the `t` communicator.
 
 After running the split operation, the partition can be further improved by running a diffusive load balancer. To use this see [Improving an Existing Partition](https://github.com/SCOREC/EnGPar/wiki/Improving-an-Existing-Partition).
 
