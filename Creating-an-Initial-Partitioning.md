@@ -17,6 +17,7 @@ For the following operations these c++ headers must be included:
 ```
   #include <engpar.h>
   #include <engpar_split.h>
+  #include <engpar_support.h>
 ```
 
 ## Initial Setup
@@ -29,29 +30,40 @@ To run the EnGPar split routine, some specific setup must be done to get correct
 ```
 Note if the graph is already be partitioned to `t` parts and you want a better initial partition, then MPI_COMM_WORLD can be used as the `S_Communicator` and the above step can be skipped.
 
-Once the communicator is setup. Each process must create an empty N-graph:
+Once the communicator is setup. You can switch the internal communicator of EnGPar with this:
+```
+  EnGPar_Switch_Comm(S_Communicator)
+```
+
+Then each process must create the N-graph. For the parts in the `S_Communicator`, the graph should be constructed based on the user data. For more details on how to do this see [Constructing the N-graph](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph). The other `t-s` parts should create an empty N-graph like so:
+
 ```
   agi::Ngraph* g = agi::createEmptyGraph();
 ```
 
-Next, the split input structure will be created. This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used. The `edge_type` is a number >=0 that represents which set of edges you want to use. The first set of edges you create will be 0, second will be 1, etc.
+## Splitting
+
+In order to split, first, an input structure needs to be created. This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used. The `edge_type` is a number >=0 that represents which set of edges you want to use. The first set of edges you create will be 0, second will be 1, etc.
 ```
   engpar::Input* input_split = engpar::createSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
                                                         split_factor, tolerance, edge_type);
 ```
 
-This call will setup the internal communicator used in EnGPar so it must be done before the next steps.
+With the input structure created, you can call the split routine like so:
 
-After the input is created, the graph must be constructed on each of the original `s` parts. The other `t-s` parts should not construct anything beyond the initial `createEmptyGraph()` call. To construct the graph see [this page](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph)
-
-## Splitting
-Once the graph is constructed you can call the split routine:
 ```
   engpar::split(input_s,SPLIT_METHOD)
 ```
 
-where the split method is a defined value in EnGPar. Currently the only method available is engpar::GLOBAL_PARMETIS.
-This call will split and partition the N-graph from `s` to `t` parts. 
+where the split method is a defined value in EnGPar. Currently the only methods available are engpar::GLOBAL_PARMETIS and engpar::LOCAL_PARMETIS. Both methods use ParMETIS Part-KWAY to partition the graph from `s` to `t` parts. The GLOBAL method will partition all `s` parts to `t` parts while the LOCAL method will split each part in `s` to `split_factor` parts. 
+
+To use the LOCAL method, an extra argument must be passed into `createSplitInput` which is an array of size `split_factor`. This array lists the ranks of the `T_Communicator` that each part will split into. For the example before, with a split_factor of 4, this would look like:
+
+```
+  agi::part_t* ranks[4] = {rank,rank+1,rank+2,rank+3}
+  engpar::Input* input_split = engpar::createSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
+                                                        4, tolerance, edge_type,ranks);
+```
 
 To output some partition quality statistics, you can run the following:
 ```
