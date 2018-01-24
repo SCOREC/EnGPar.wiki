@@ -20,7 +20,7 @@ For the following operations these c++ headers must be included:
   #include <engpar_support.h>
 ```
 
-FORTRAN users should use the `engpar` module and include the header for our data types:
+FORTRAN users should use the `engpar` module and include a header for our data types:
 ```
   use engpar
   use iso_c_binding
