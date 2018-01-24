@@ -108,4 +108,5 @@ Finally to get the new partition see [Retrieving the Partition](https://github.c
 
 ## Example
 
-An example of using the split routine can be found here [C++](https://github.com/SCOREC/EnGPar/blob/master/test/split.cpp) and here [FORTRAN] (https://github.com/SCOREC/EnGPar/blob/master/test/splitAndBalance.f90).
+An example of using the split routine can be found here [C++](https://github.com/SCOREC/EnGPar/blob/master/test/split.cpp) and here 
+[FORTRAN](https://github.com/SCOREC/EnGPar/blob/master/test/splitAndBalance.f90).
