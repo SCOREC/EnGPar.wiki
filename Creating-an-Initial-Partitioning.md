@@ -20,6 +20,13 @@ For the following operations these c++ headers must be included:
   #include <engpar_support.h>
 ```
 
+FORTRAN users should use the `engpar` module and include the header for our data types:
+```
+  use engpar
+  use iso_c_binding
+#include "../agi/agi_types.h"
+```
+
 ## Initial Setup
 To run the EnGPar split routine, some specific setup must be done to get correct results. First, the application must create an MPI Communicator that contains the processes which represent the initial ranks in one group and all other ranks in a different group. Below is an example of creating this communicator. `split_factor` is the expansion factor to go from `s` parts to `t` parts or more simply it is equal to `t/s`.
 
