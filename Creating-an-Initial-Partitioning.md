@@ -31,21 +31,33 @@ FORTRAN users should `use` the following modules and include a header for our da
 To run the EnGPar split routine, some specific setup must be done to get correct results. First, the application must create an MPI Communicator that contains the processes which represent the initial ranks in one group and all other ranks in a different group. Below is an example of creating this communicator. `split_factor` is the expansion factor to go from `s` parts to `t` parts or more simply it is equal to `t/s`.
 
 ```
+  // C++
   int group = rank%split_factor!=0;
   int groupRank = rank%split_factor;
   MPI_Comm_split(T_Communicator,group,groupRank,&S_Communicator);
+  // FORTRAN
+  group = (modulo(self,splitFactor) .ne. 0)
+  groupRank = self%splitFactor
+  call mpi_comm_split(MPI_COMM_WORLD, group, groupRank, newComm, ierr)
 ```
 Note if the graph is already be partitioned to `t` parts and you want a better initial partition, then MPI_COMM_WORLD can be used as the `S_Communicator` and the above step can be skipped.
 
 Once the communicator is setup. You can switch the internal communicator of EnGPar with this:
 ```
+  // C++
   EnGPar_Switch_Comm(S_Communicator)
+  // FORTRAN
+  call cengpar_setftncommunicator(newComm)
 ```
 
 Then each process must create the N-graph. For the parts in the `S_Communicator`, the graph should be constructed based on the user data. For more details on how to do this see [Constructing the N-graph](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph). The other `t-s` parts should create an empty N-graph like so:
 
 ```
+  // C++
   agi::Ngraph* g = agi::createEmptyGraph();
+  // FORTRAN
+  type(c_ptr) :: graph
+  graph = cengpar_createEmptyGraph()
 ```
 
 ## Splitting
