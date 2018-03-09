@@ -136,7 +136,7 @@ boundary between `P0` and `P1` and exist on both parts.
 
 
 The lists shown to the right of the figure define the information needed to
-create an Ngraph with hyperedges from this partitioned mesh.
+create an Ngraph with **hyperedges** from this partitioned mesh.
 For each mesh vertex a graph vertex is created.
 Likewise, for each mesh element a hyperedge is created.
 
