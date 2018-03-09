@@ -4,8 +4,11 @@ See README.md in the top level directory of the repo.
 
 ## Necessary Includes
 ```
+  // C/C++
   #include <engpar_support.h>
   #include <PCU.h>
+  // FORTRAN
+  use engpar
 ```
 
 ## Initialization and Finalization
