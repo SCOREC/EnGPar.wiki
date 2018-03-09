@@ -4,7 +4,7 @@ See README.md in the top level directory of the repo.
 
 ## Necessary Includes
 ```
-  // C/C++
+  // C++
   #include <engpar_support.h>
   #include <PCU.h>
   // FORTRAN
