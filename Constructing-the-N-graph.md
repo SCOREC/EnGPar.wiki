@@ -12,11 +12,14 @@
 
 [Examples](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#examples)
 
-  [Porting from ParMETIS](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph)
+- [Porting from ParMETIS](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph)
 
 ## Necessary Includes
 ```
+  // C++
   #include <ngraph.h>
+  // FORTRAN
+  use engpar
 ```
 ## Construct the N-Graph
 There are four functions required to construct an N-Graph. The first is a call
