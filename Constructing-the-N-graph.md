@@ -12,7 +12,7 @@
 
 [Examples](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#examples)
 
-- [Porting from ParMETIS](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph)
+- [Porting from ParMETIS](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#porting-from-parmetis)
 
 ## Necessary Includes
 ```
