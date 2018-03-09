@@ -161,6 +161,6 @@ Finally, each non-local vertex that exists in the `pins` list is placed in the
 `ghostVertices` list along with its corresponding remote process id in the
 `ghostOwners` list.
 
-#### Migrating from ParMETIS
+#### Porting from ParMETIS
 
-In this example, compared to the `ParMETIS_V3_PartKway` interface, two additional pieces of information are needed: (1) the element to vertex adjacencies, `edge`, and (2) ownership of non-local graph vertices, `ghost vertices` and `ghost owners`.  The ghost information replaces the global offset array of vertex ownership, `vtxdist`, required by ParMETIS on each process.
+Like the `ParMETIS_V3_PartKway` distributed CSR, we use a global graph vertex numbering.  The ParMETIS `xadj` and `adjncy` arrays that define the second vertex that defines each edge are replaced by the element to vertex adjacencies arrays  (`edges`, `deg`, and `pins`).  For non-simplex elements (quadrilateral, hexahedron, etc.) this provides EnGPar additional information that is lost during the graph construction for ParMETIS; specifically, the relationship between vertices on opposing sides of the element (e.g., vertex 4 and 5 in the example above).  The ParMETIS global offset array of vertex ownership, `vtxdist`, is replaced by information that defines the ownership of un-owned graph vertices (`ghostVertices` and `ghostOwners`).
