@@ -70,8 +70,10 @@ In order to split, first, an input structure needs to be created. This input tak
   // FORTRAN
   type(c_ptr) :: splitInput
   splitInput = cengpar_createSplitInput(graph,S_Communicator,T_Communicator, &
-                                        isPartOfS,split_factor,tolerance,edge_type)
+                                        isPartOfS,split_factor,tolerance,edge_type,ranks)
 ```
+
+Note, the difference in the FORTRAN interface; ranks is always passed.  See below for the discussion on its meaning.
 
 With the input structure created, you can call the split routine like so:
 
