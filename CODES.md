@@ -32,9 +32,7 @@ The original idea is to use an application trace to define work associated to LP
 
 
 ## Answered Questions 
-- Does CODES support migrating LPs?
-
-Fairly certain it is not. Would break up the KPs...
+- Q) Does CODES support migrating LPs? A) No.
 
 ## Questions
 
