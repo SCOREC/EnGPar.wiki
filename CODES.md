@@ -32,6 +32,21 @@ We will be partitioning the graph resulting from the application mapped to the n
 
 The original idea is to use an application trace to define work associated to LPs and create weights off of this. Knowing this would require loading trace files (1s-10s of GB) as well as knowing the routing protocol (adaptive routing is based on congestion). If we can read and interpret the files in parallel the trace files wouldn't be too difficult. If we are dealing with adaptive routing we may need to use dynamic load balancing which would require migrating LPs/KPs.
 
+## MPI traces
+
+It looks like the codes-workload-dump tool described here:
+https://xgitlab.cels.anl.gov/codes/codes/wikis/codes-dumpi-workload#inspecting-dumpi-traces
+can read DUMPI traces in serial and collect some basic info.  Is there a parallel version of this tool, or something similar?  From what I can tell the 'dumpi_trace_nw_workload_load' struct's loading method
+https://xgitlab.cels.anl.gov/codes/codes/blob/b8df46df548cc7e1e07c0d3c139f7c96497cf183/src/workload/methods/codes-dumpi-trace-nw-wrkld.c#L772
+, and the higher level api 'codes_workload_load', support parallel loading.
+
+The wiki page
+https://xgitlab.cels.anl.gov/codes/codes/wikis/Dragonfly-Plus
+appears to demonstrate a synthetic workload at the end, and this page
+https://xgitlab.cels.anl.gov/codes/codes/wikis/codes-dragonfly
+has some examples of running dumpi traces. A four process dragonfly example using a DUMPI trace also appears here:
+https://xgitlab.cels.anl.gov/codes/codes/wikis/codes-dumpi-workload#replaying-application-trace-on-codes-mpi-simulation-layer
+
 
 ## Answered Questions 
 - Q) Does CODES support migrating LPs? A) No.
