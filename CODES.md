@@ -26,7 +26,7 @@ Efficiency: number of forward events / number of backward (rollback) events
 
 The current approach to partitioning in CODES is a linear breakup of LPs. LPs are grouped with some number of NWs followed by an equal number of terminals and a router. KPs are built over several of these groups. Several of these KPs are given to each PE. The partition of these KPs is a linear partition based on IDs.
 
-We will be partitioning the graph resulting from the application mapped to the network topology.  This graph is defined at run time in CODES and thus, an in-memory approach will be taken to compute a static partitioning of their graph (we assume that CODES does not support migration).  The construction of the CODES partition is done in the function `int codes_mapping_init(void)` in `codes/src/util/codes_mapping.c`.
+We will be partitioning the graph resulting from the application mapped to the network topology.  This graph is defined at run time in CODES and thus, an in-memory approach will be taken to compute a static partitioning of their graph (we assume that CODES does not support migration).  The construction of the CODES partition is done in the function [int codes_mapping_setup(void)](https://xgitlab.cels.anl.gov/codes/codes/blob/b8df46df548cc7e1e07c0d3c139f7c96497cf183/src/util/codes_mapping.c#L568-570).
 
 ## Ideas for weighting
 
