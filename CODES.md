@@ -116,3 +116,28 @@ Grab CODES and build it
 
 
 ## Run and Test
+First setup the network configuration. To setup the edison dragonfly network:
+```
+  cd scripts/gen-cray-topo/
+  ##If you don't have numpy you must download it
+  #pip install numpy
+  python edison.py links-edison.txt /path/to/intra_file /path/to/inter_file
+```
+
+With the network files created, now you must edit the following file:
+  src/network-workloads/conf/dragonfly-custom/modelnet-test-dragonfly-edison.conf
+
+Change these lines:
+```
+  # network config file for intra-group connections 
+    intra-group-connections="../src/network-workloads/conf/dragonfly-custom/intra-edison";
+  # network config file for inter-group connections
+    inter-group-connections="../src/network-workloads/conf/dragonfly-custom/inter-edison";
+```
+to point to your intra and inter files created in the previous step.
+
+Now you can run a synthetic workload
+```
+  mpirun -np 4 /path/to/install/bin/model-net-synthetic-custom-dfly --sync=3 -- src/network-workloads/conf/dragonfly-custom/modelnet-test-dragonfly-edison.conf
+```
+
