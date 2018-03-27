@@ -125,7 +125,9 @@ First setup the network configuration. To setup the edison dragonfly network:
 ```
 
 With the network files created, now you must edit the following file:
+```
   src/network-workloads/conf/dragonfly-custom/modelnet-test-dragonfly-edison.conf
+```
 
 Change these lines:
 ```
@@ -141,3 +143,11 @@ Now you can run a synthetic workload
   mpirun -np 4 /path/to/install/bin/model-net-synthetic-custom-dfly --sync=3 -- src/network-workloads/conf/dragonfly-custom/modelnet-test-dragonfly-edison.conf
 ```
 
+To run a DUMPI workload first grab a DUMPI trace from http://portal.nersc.gov/project/CAL/designforward.htm.
+
+The below example uses the [AMG 1728 tasks trace](http://portal.nersc.gov/project/CAL/doe-miniapps-mpi-traces/AMG/df_AMG_n1728_dumpi.tar.gz).
+
+To run:
+```
+  mpirun -np 4 install/bin/model-net-mpi-replay --sync=3 --disable_compute=1 --workload_type="dumpi" --workload_file=/path/to/DUMPI/trace/dumpi-2014.03.03.14.55.50- --num_net_traces=1728 -- src/network-workloads/conf/dragonfly-custom/modelnet-test-dragonfly-edison.conf
+```
