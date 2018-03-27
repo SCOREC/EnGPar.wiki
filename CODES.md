@@ -47,6 +47,16 @@ https://xgitlab.cels.anl.gov/codes/codes/wikis/codes-dragonfly
 has some examples of running dumpi traces. A four process dragonfly example using a DUMPI trace also appears here:
 https://xgitlab.cels.anl.gov/codes/codes/wikis/codes-dumpi-workload#replaying-application-trace-on-codes-mpi-simulation-layer
 
+## Instrumentation 
+
+Instrumentation of events (and other things) is done in ROSS.
+
+The following pages discuss the collection of event traces:
+
+https://github.com/carothersc/ROSS/blob/10d7a06b2d5a6864aba4ac779e1faf45d30ffd0d/README-vis.md
+https://xgitlab.cels.anl.gov/codes/codes/blob/master/codes-vis-readme.md
+http://carothersc.github.io/ROSS/instrumentation/instrumentation.html
+http://carothersc.github.io/ROSS/instrumentation/event-tracing.html
 
 ## Answered Questions 
 - Q) Does CODES support migrating LPs? A) No.
