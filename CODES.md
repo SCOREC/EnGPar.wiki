@@ -71,5 +71,48 @@ http://carothersc.github.io/ROSS/instrumentation/event-tracing.html
 - How can we measure the imbalance of a partition in CODES?  Would the # of (forward) events processed by each MPI process make sense?  If so, we would define the imbalance as the `maximum(process events)/average(process events)` ?  Here the thinking is that we want to eliminate nodes that process a lot of events.  We may also want to look at the number of rollbacks a partition results in; i.e., a bad partition has lots of rollback.
 
 ## Build
+First grab and install ROSS
+```
+  git clone http://github.com/carothersc/ROSS.git
+  # if using 0.5.2 release: git checkout d3bdc07
+  cd ROSS
+  mkdir build
+  cd build
+  # note: other options for ARCH include i386 (for 32 bit machines),
+  # bgp, and bgq (for Blue Gene systems)
+  ARCH=x86_64 CC=mpicc CXX=mpicxx cmake -DCMAKE_INSTALL_PREFIX=../install ../
+  make -j4
+  make install
+```
+
+If you don't have pkg-config, flex, or bison. Install those now with your package manager. On Ubuntu:
+```
+  sudo apt-get install pkg-config
+  sudo apt-get install flex bison
+```
+
+Grab and build DUMPI from 
+```
+  git clone https://github.com/sstsimulator/sst-dumpi.git
+  #Set these flags when using mpich>=3.0
+  CFLAGS="-DMPICH_SUPPRESS_PROTOTYPES=1 -DHAVE_PRAGMA_HP_SEC_DEF=1"
+  ./bootstrap.sh    
+  ./configure --enable-libdumpi CC=mpicc --prefix=/path/to/INSTALL_PATH
+  make -j4
+  make install
+```
+
+Grab CODES and build it
+```
+  git clone https://xgitlab.cels.anl.gov/codes/codes.git
+  cd codes
+  ./prepare.sh
+  mkdir build
+  cd build
+  ../configure --prefix=/path/to/codes/install CC=mpicc CXX=mpicxx PKG_CONFIG_PATH=/path/to/ross/install/lib/pkgconfig --with-dumpi=path/to/dumpi/install/
+  make -j4
+  make install
+```
+
 
 ## Run and Test
