@@ -56,6 +56,12 @@ will be uniformly assigned to 1.  In the FORTRAN interface function `nverts`
 specifies the number of entries in the `verts` and `weights` lists, and `graph`
 is the opaque pointer to the Ngraph structure.
 
+#### Indexing
+
+The FORTRAN interface numbers vertices starting with 1.
+
+The C/C++ interface numbers vertices starting with 0.
+
 ### Construct the edges
 The next set of data creates the adjacencies between the vertices just
 constructed. This data is provided with the following function:
