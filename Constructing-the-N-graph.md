@@ -126,6 +126,12 @@ memory.
 
 ## Examples
 
+## Basic graph construction
+
+Creating a small graph on two processes using the fortran interface:
+
+https://github.com/SCOREC/EnGPar/blob/master/test/ftnTest.f90
+
 ### Vertex based partition of a mixed mesh
 
 [<img src="https://github.com/SCOREC/EnGPar/wiki/meshToHypergraph.png">](https://github.com/SCOREC/EnGPar/wiki/meshToHypergraph.png)
@@ -175,3 +181,5 @@ Finally, each non-local vertex that exists in the `pins` list is placed in the
 #### Porting from ParMETIS
 
 Like the `ParMETIS_V3_PartKway` distributed CSR, we use a global graph vertex numbering.  The ParMETIS `xadj` array defines how many edges are incident to each locally owned graph vertex and the `adjncy` array defines the second vertex needed to defined each of the edges.  These two arrays are replaced in the EnGPar graph construction by the element to vertex adjacencies arrays  (`edges`, `deg`, and `pins`).  For non-simplex elements (quadrilateral, hexahedron, etc.) this provides EnGPar additional information that is lost during the graph construction for ParMETIS; specifically, the relationship between vertices on opposing sides of the element (e.g., vertex 4 and 5 in the example above).  The ParMETIS global offset array of vertex ownership, `vtxdist`, is replaced by information that defines the ownership of un-owned graph vertices (`ghostVertices` and `ghostOwners`).  Applications producing the `vtxdist` array will easily be able to build the `ghostOwners` array.  Likewise, creating the `ghostVertices` array, uses the same information that ParMETIS required in the `adjncy` array; the global id of a vertex (that defines an edge in ParMETIS, or for EnGPar, a vertex on the closure of an element) that is not locally owned.
+
+
