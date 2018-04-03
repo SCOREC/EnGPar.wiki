@@ -53,3 +53,10 @@ following call:
 ```
 
 Once the N-graph is balanced, the user data can be repartitioned using a partition map provided by the N-graph. To do this see [Retrieving the Partition](https://github.com/SCOREC/EnGPar/wiki/Retrieving-the-Partition).
+
+
+## Examples
+
+A FORTRAN example which loads one of our graph files, increases the part count via parmetis, and then runs the balancer:
+
+https://github.com/SCOREC/EnGPar/blob/master/test/splitAndBalance.f90
