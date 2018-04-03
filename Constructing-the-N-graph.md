@@ -126,7 +126,7 @@ memory.
 
 ## Examples
 
-## Basic graph construction
+### Basic graph construction
 
 Creating a small graph on two processes using the fortran interface:
 
