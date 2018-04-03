@@ -60,7 +60,7 @@ is the opaque pointer to the Ngraph structure.
 
 The FORTRAN interface numbers vertices starting with 1.
 
-The C/C++ interface numbers vertices starting with 0.
+The C++ interface numbers vertices starting with 0.
 
 ### Construct the edges
 The next set of data creates the adjacencies between the vertices just
