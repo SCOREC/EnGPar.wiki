@@ -36,4 +36,4 @@ In FORTRAN,
   // FORTRAN
   call cengpar_getPartition(graph, verts, parts, nverts)
 ```
-returns the list of global vertex ids, `verts`, and their new process assignment, `parts`.
+returns the list of global vertex ids, `verts`, their new process assignment, `parts`, and the size of these two arrays, `nverts`, which is equal to the number of owned vertices on the calling process.
