@@ -49,7 +49,7 @@ traditional or hyperedges.  The function looks like the following:
 
 The `isHG` input argument indicates if the graph uses hyperedges (`true` or `1`)
 or not (`false` or `0`). `num_verts` is the number of vertices on part. 
-The `verts` argument is a list of `num_verts` globally unique ids
+The `verts` argument is a `num_verts` sized list of globally unique ids
 for the vertices of the graph owned by the process. The `weights` argument is a
 list of weights of each vertex. If the weights argument is omitted or set to NULL, the weights
 will be uniformly assigned to 1.  In the FORTRAN interface function `nverts`
