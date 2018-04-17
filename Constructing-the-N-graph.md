@@ -90,6 +90,10 @@ each type of adjacency.  The value returned by the function is
 an identifier for the edge type constructed and can be used to access that type
 of edge in the APIs for the N-Graph.
 
+#### Traditional Graph Edges
+
+Traditional graphs only have directed edges.  Thus, to construct an undirected edge between vertices `u` and `v` one forward `e(u,v)` and one backward `e(v,u)` edge must be created.  The source vertex of the pins forming a traditional edge must be locally owned (i.e., exists in the vertex list on that part).  In addition, edges in a traditional graph have global ids, but, those ids are not required to be unique or consistent for a given vertex pair for correct EnGPar operation.
+
 ### Construct the layer of ghosts
 The final set of data to set up is the layer of ghost vertices required by the
 N-Graph. Specifically, for every vertex in the list of `pins` that is not locally
