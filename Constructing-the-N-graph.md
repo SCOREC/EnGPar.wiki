@@ -130,13 +130,13 @@ memory.
 
 ## Examples
 
-### Basic graph construction
+### Traditional graph construction
 
 Creating a small graph on two processes using the fortran interface:
 
 https://github.com/SCOREC/EnGPar/blob/master/test/ftnTest.f90
 
-### Vertex based partition of a mixed mesh
+### Vertex based partition of a hypergraph created from a mixed mesh
 
 [<img src="https://github.com/SCOREC/EnGPar/wiki/meshToHypergraph.png">](https://github.com/SCOREC/EnGPar/wiki/meshToHypergraph.png)
 
