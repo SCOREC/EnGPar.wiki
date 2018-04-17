@@ -75,7 +75,7 @@ constructed. This data is provided with the following function:
 ```
 The `num_edges` argument specifies the number of edges that are on this process, including the edges that are cut at the part boundaries. The argument `edge_ids` is similar to the vertex array in the previous call; it
 provides a list of global edge ids. Unlike vertices though, a given edge id may appear
-on multiple processes, if it is cut by the part boundary (i.e, it spans two or more parts).
+on multiple processes if it is cut by the part boundary (i.e, it spans two or more parts).
 The argument `degs` is a list defining how many vertices (both, on- and
 off-process) are incident to each edge.
 For a traditional graph, the degree of each edge will be two. The degree of
