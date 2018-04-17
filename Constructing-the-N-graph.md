@@ -14,6 +14,8 @@
 
 - [Traditional Graph Construction](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#traditional-graph-construction)
 
+- [Partition a Hypergraph Created From a Mixed Mesh](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#vertex-based-partition-of-a-hypergraph-created-from-a-mixed-mesh)
+
 - [Porting from ParMETIS](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#porting-from-parmetis)
 
 ## Necessary Includes
