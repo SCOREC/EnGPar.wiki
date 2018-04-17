@@ -12,6 +12,8 @@
 
 [Examples](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#examples)
 
+- [Traditional Graph Construction](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#traditional-graph-construction)
+
 - [Porting from ParMETIS](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#porting-from-parmetis)
 
 ## Necessary Includes
