@@ -38,12 +38,12 @@ To have more control over how EnGPar balances the graph a general balancer can
 be constructed with the following calls:
 ```
  engpar::Input* input = engpar::createDiffusiveInput(graph,stepFactor);
- //Add a priority for each dimension that needs balancing  
+ //Add a priority for each edge type that needs balancing  
  input->addPriority(edge_type,imbalance_tol);
  agi::Balancer balancer = makeBalancer(input,verbosity);
 ```
 
-The `addPriority` function allows you to specify what level each dimension should be balanced. Multiple calls to the function will cause EnGPar to balance the different dimensions in the order the calls are given. Passing an edge_type of -1 to the function will add the graph vertices as a priority.
+The `addPriority` function allows you to specify what level each edge type should be balanced. Multiple calls to the function will cause EnGPar to balance the different edge types in the order the calls are given. Passing `edge_type` equal to -1 will add the graph vertices to the list.
 
 When using the FORTRAN interface, graph vertices can be balanced with the
 following call:
