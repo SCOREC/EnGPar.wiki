@@ -52,6 +52,22 @@ following call:
   call cengpar_balanceVertices(graph, tol, stepfactor, verbosity);
 ```
 
+and the general balancer can be called as follows:
+```
+  // FORTRAN
+  type(c_ptr) :: graph, diffusiveInput
+  real(C_DOUBLE) :: tol, stepfactor
+  integer :: verbosity
+  ...
+  tol=1.05       ! target a 5% imbalance
+  stepfactor=0.1 ! a sane value to start with 
+  verbosity=1    ! print some additional output
+  diffusiveInput = cengpar_createDiffusiveInput(graph,stepFactor)
+  call cengpar_addPriority(diffusiveInput,edge_type,tol)
+  call cengpar_balance(diffusiveInput,verbosity);
+```
+For details of the FORTRAN interface see [engpar.f90](https://github.com/SCOREC/EnGPar/blob/master/ftn/engpar.f90)
+
 Once the N-graph is balanced, the user data can be repartitioned using a partition map provided by the N-graph. To do this see [Retrieving the Partition](https://github.com/SCOREC/EnGPar/wiki/Retrieving-the-Partition).
 
 
