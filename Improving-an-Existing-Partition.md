@@ -1,9 +1,9 @@
 ## Contents
-[Necessary Includes](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#necessary-includes)
+[Necessary Includes](https://github.com/SCOREC/EnGPar/wiki/Improving-an-Existing-Partition#necessary-includes)
 
-[Getting Started](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#getting-started)
+[Getting Started](https://github.com/SCOREC/EnGPar/wiki/Improving-an-Existing-Partition#getting-started)
 
-[Load Balancing](https://github.com/SCOREC/EnGPar/wiki/Getting-Started-with-EnGPar-Load-Balancing#load-balancing)
+[Load Balancing](https://github.com/SCOREC/EnGPar/wiki/Improving-an-Existing-Partition#load-balancing)
 
 ## Necessary Includes
 ```
