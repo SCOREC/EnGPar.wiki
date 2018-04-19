@@ -66,7 +66,7 @@ and the general balancer can be called as follows:
   call cengpar_addPriority(diffusiveInput,edge_type,tol)
   call cengpar_balance(diffusiveInput,verbosity);
 ```
-For details of the FORTRAN interface see [engpar.f90](https://github.com/SCOREC/EnGPar/blob/master/ftn/engpar.f90)
+For details of the FORTRAN interface see [engpar.f90](https://github.com/SCOREC/EnGPar/blob/master/ftn/engpar.f90).
 
 Once the N-graph is balanced, the user data can be repartitioned using a partition map provided by the N-graph. To do this see [Retrieving the Partition](https://github.com/SCOREC/EnGPar/wiki/Retrieving-the-Partition).
 
