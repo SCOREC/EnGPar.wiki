@@ -62,18 +62,32 @@ Then each process must create the N-graph. For the parts in the `S_Communicator`
 
 ## Splitting
 
-In order to split, first, an input structure needs to be created. This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used. The `edge_type` is a number >=0 that represents which set of edges you want to use. The first set of edges you create will be 0, second will be 1, etc.
+In order to split, first, an input structure needs to be created. There are two different inputs depending on if you are performing a local split or global split.
+
+### Global Split Input
+This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used. The `edge_type` is a number >=0 that represents which set of edges you want to use. The first set of edges you create will be 0, second will be 1, etc.
 ```
   // C++
-  engpar::Input* input_split = engpar::createSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
-                                                        split_factor, tolerance, edge_type);
+  engpar::Input* input_split = engpar::createGlobalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
+                                                              tolerance, edge_type);
   // FORTRAN
   type(c_ptr) :: splitInput
-  splitInput = cengpar_createSplitInput(graph,S_Communicator,T_Communicator, &
-                                        isPartOfS,split_factor,tolerance,edge_type,ranks)
+  splitInput = cengpar_createNSplitInput(graph,S_Communicator,T_Communicator, &
+                                        isPartOfS,tolerance,edge_type)
 ```
 
-Note, the difference in the FORTRAN interface; ranks is always passed.  See below for the discussion on its meaning.
+###Local Split Input
+This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used. The `edge_type` is a number >=0 that represents which set of edges you want to use. The first set of edges you create will be 0, second will be 1, etc.
+
+```
+  // C++
+  engpar::Input* input_split = engpar::createLocalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
+                                                              tolerance, ranks, edge_type);
+  // FORTRAN
+  type(c_ptr) :: splitInput
+  splitInput = cengpar_createLocalSplitInput(graph,S_Communicator,T_Communicator, &
+                                        isPartOfS,tolerance,ranks, edge_type)
+```
 
 With the input structure created, you can call the split routine like so:
 
@@ -87,12 +101,12 @@ With the input structure created, you can call the split routine like so:
 
 where the split method is a defined value in EnGPar. Currently the only methods available are engpar::GLOBAL_PARMETIS and engpar::LOCAL_PARMETIS. Both methods use ParMETIS Part-KWAY to partition the graph from `s` to `t` parts. The GLOBAL method will partition all `s` parts to `t` parts while the LOCAL method will split each part in `s` to `split_factor` parts. 
 
-To use the LOCAL method, an extra argument must be passed into `createSplitInput` which is an array of size `split_factor`. This array lists the ranks of the `T_Communicator` that each part will split into. For the example before, with a split_factor of 4, this would look like:
+To use the LOCAL method, an extra argument must be passed into `createLocalSplitInput` which is an array of size `split_factor`. This array lists the ranks of the `T_Communicator` that each part will split into. For the example before, with a split_factor of 4, this would look like:
 
 ```
   agi::part_t* ranks[4] = {rank,rank+1,rank+2,rank+3}
-  engpar::Input* input_split = engpar::createSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
-                                                        4, tolerance, edge_type,ranks);
+  engpar::Input* input_split = engpar::createLocalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
+                                                        4, tolerance, ranks, edge_type);
 ```
 
 To output some partition quality statistics, you can run the following:
