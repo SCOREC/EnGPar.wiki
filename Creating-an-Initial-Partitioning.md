@@ -24,7 +24,6 @@ FORTRAN users should `use` the following modules and include a header for our da
 ```
   use engpar
   use iso_c_binding
-#include "../agi/agi_types.h"
 ```
 
 ## Initial Setup
