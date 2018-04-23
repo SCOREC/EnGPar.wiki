@@ -75,7 +75,7 @@ This input takes in the N-graph, the `s` communicator, the `t` communicator, a f
                                         isPartOfS,tolerance,edge_type)
 ```
 
-###Local Split Input
+### Local Split Input
 This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the `split_factor`, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used. The `edge_type` is a number >=0 that represents which set of edges you want to use. The first set of edges you create will be 0, second will be 1, etc.
 
 ```
