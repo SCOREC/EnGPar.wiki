@@ -71,7 +71,7 @@ This input takes in the N-graph, the `s` communicator, the `t` communicator, a f
                                                               tolerance, edge_type);
   // FORTRAN
   type(c_ptr) :: splitInput
-  splitInput = cengpar_createNSplitInput(graph,S_Communicator,T_Communicator, &
+  splitInput = cengpar_createGlobalSplitInput(graph,S_Communicator,T_Communicator, &
                                         isPartOfS,tolerance,edge_type)
 ```
 
