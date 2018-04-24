@@ -112,6 +112,8 @@ In the C++ interface the association of a ghost vertex global id with the owner 
 is defined by the `owns` map.  In the FORTRAN interface two lists, `ghostverts`
 and `ghostowners` of length `nghosts` define the association.
 
+### Validity Check
+
 Once the graph has been constructed you can verify that the adjacency is correct
 by running the following function:
 ```
@@ -120,6 +122,8 @@ by running the following function:
   // FORTRAN
   call cengpar_checkValidity(graph);
 ```
+
+### Destroying
 
 Finally, after everything that is needed with the N-Graph is completed, the
 following function should be called to destroy the graph and clean up all its
@@ -130,7 +134,16 @@ memory.
   // FORTRAN
   call cengpar_destroyGraph(graph);
 ```
+### Writing to Disk
 
+Write the N-graph to disk (`.bgd` format) with the following functions:
+
+```
+  // C++
+  g->saveToFile("/path/to/graph/dir/");
+  // FORTRAN
+  call cengpar_destroyGraph(graph, '/path/to/graph/dir/'//c_null_char)
+```
 
 ## Examples
 
