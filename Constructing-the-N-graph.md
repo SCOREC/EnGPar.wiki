@@ -148,7 +148,7 @@ Write the N-graph to disk (`.bgd` format) with the following functions:
   // C++
   g->saveToFile("/path/to/graph/dir/");
   // FORTRAN
-  call cengpar_destroyGraph(graph, '/path/to/graph/dir/'//c_null_char)
+  call cengpar_saveToFile(graph, '/path/to/graph/dir/'//c_null_char)
 ```
 
 ## Examples
