@@ -10,6 +10,12 @@
 
 [Construct the layer of ghosts](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#construct-the-layer-of-ghosts)
 
+[Validity Check](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#validity-check)
+
+[Destroying](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#destroying)
+
+[Writing to Disk](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#writing-to-disk)
+
 [Examples](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#examples)
 
 - [Traditional graph construction](https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#traditional-graph-construction)
