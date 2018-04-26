@@ -81,7 +81,7 @@ constructed. This data is provided with the following function:
                        lid_t* degs, gid_t* pins,
                         wgt_t* e_weights);
   // FORTRAN
-  call cengpar_constructEdges(graph, edge_ids, degs, weights, pins, nedges, npins)
+  etype cengpar_constructEdges(graph, edge_ids, degs, weights, pins, nedges, npins)
 ```
 The `num_edges` argument specifies the number of edges that are on this process, including the edges that are cut at the part boundaries. The argument `edge_ids` is similar to the vertex array in the previous call; it
 provides a list of global edge ids. Unlike vertices though, a given edge id may appear
