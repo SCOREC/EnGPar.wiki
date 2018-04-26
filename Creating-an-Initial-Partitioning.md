@@ -100,8 +100,7 @@ To use the LOCAL method, an extra argument must be passed into `createLocalSplit
 
 ```
   agi::part_t* ranks[4] = {rank,rank+1,rank+2,rank+3}
-  engpar::Input* input_split = engpar::createLocalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
-                                                        4, tolerance, ranks, edge_type);
+  engpar::Input* input_split = engpar::createLocalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,4, tolerance, ranks, edge_type);
 ```
 
 To output some partition quality statistics, you can run the following:
