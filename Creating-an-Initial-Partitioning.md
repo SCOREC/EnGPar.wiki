@@ -67,12 +67,10 @@ In order to split, first, an input structure needs to be created. There are two 
 This input takes in the N-graph, the `s` communicator, the `t` communicator, a flag which is true if the part is one of the original `s` parts, the imbalance tolerance for the graph vertices, and the edge type of the N-graph to be used. The `edge_type` is a number >=0 that represents which set of edges you want to use. The first set of edges you create will be 0, second will be 1, etc.
 ```
   // C++
-  engpar::Input* input_split = engpar::createGlobalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
-                                                              tolerance, edge_type);
+  engpar::Input* input_split = engpar::createGlobalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS, tolerance, edge_type);
   // FORTRAN
   type(c_ptr) :: splitInput
-  splitInput = cengpar_createGlobalSplitInput(graph,S_Communicator,T_Communicator, &
-                                        isPartOfS,tolerance,edge_type)
+  splitInput = cengpar_createGlobalSplitInput(graph,S_Communicator,T_Communicator,isPartOfS,tolerance,edge_type)
 ```
 
 ### Local Split Input
@@ -80,12 +78,10 @@ This input takes in the N-graph, the `s` communicator, the `t` communicator, a f
 
 ```
   // C++
-  engpar::Input* input_split = engpar::createLocalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS,
-                                                              tolerance, ranks, edge_type);
+  engpar::Input* input_split = engpar::createLocalSplitInput(graph,S_Communicator,T_Communicator, isPartOfS, tolerance, ranks, edge_type);
   // FORTRAN
   type(c_ptr) :: splitInput
-  splitInput = cengpar_createLocalSplitInput(graph,S_Communicator,T_Communicator, &
-                                        isPartOfS,tolerance,ranks, edge_type)
+  splitInput = cengpar_createLocalSplitInput(graph,S_Communicator,T_Communicator,isPartOfS,tolerance,ranks, edge_type)
 ```
 
 With the input structure created, you can call the split routine like so:
