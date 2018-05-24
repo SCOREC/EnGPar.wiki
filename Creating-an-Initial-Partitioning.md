@@ -16,7 +16,6 @@ EnGPar supports creating a partition from a lower part count, `s`, to a larger p
 For the following operations these c++ headers must be included:
 ```
   #include <engpar.h>
-  #include <engpar_split.h>
   #include <engpar_support.h>
 ```
 
