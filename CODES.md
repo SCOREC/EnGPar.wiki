@@ -152,5 +152,4 @@ To run:
   mpirun -np 4 install/bin/model-net-mpi-replay --sync=3 --disable_compute=1 --workload_type="dumpi" --workload_file=/path/to/DUMPI/trace/dumpi-2014.03.03.14.55.50- --num_net_traces=1728 -- src/network-workloads/conf/dragonfly-custom/modelnet-test-dragonfly-edison.conf
 ```
 
-Does the code get here when `--event-trace=1` is passed?
-https://xgitlab.cels.anl.gov/codes/codes/blob/master/src/network-workloads/model-net-mpi-replay.c#L2708-2709
+To get an event-trace in the run you must checkout the `inst-model-bug-fix` branch and add `--event-trace=1` to the run command.
