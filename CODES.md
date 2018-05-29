@@ -153,3 +153,5 @@ To run:
 ```
 
 To get an event-trace in the run you must checkout the `inst-model-bug-fix` branch and add `--event-trace=1` to the run command.
+
+This will create a series of `stats-output` directories. A reader [here](https://github.com/caitlinross/ross-binary-reader) may be able to help read the binary data in those directories.
