@@ -19,7 +19,7 @@ Note, the EnGPar multi-graph/Ngraph supports multiple edge types.  Assume for no
 
 ## Example use of `publicize`
 
-The following example implements a pull-based breadth first search using the CSR arrays:
+The following example implements a pull-based breadth first search using the CSR arrays.  This supports both hypergraphs and regular graphs:
 
 https://github.com/SCOREC/EnGPar/blob/2e79c74902f493adf1657e0e8eceed4cd585cc75/partition/Diffusive/src/engpar_queue.cpp#L200
 
