@@ -21,6 +21,10 @@ The variables relevant to running an on-process vertex coloring are:
 
 Note, the EnGPar multi-graph/Ngraph supports multiple edge types.  Assume for now that we will be coloring with consideration for only one edge type at a time.  I.e., when the user asks for the graph to be colored they must indicate which edge type to use.
 
+## Simple hypergraph example
+
+
+
 ## Example use of `publicize`
 
 The following example implements a pull-based breadth first search using the CSR arrays.  This supports both hypergraphs and regular graphs:
