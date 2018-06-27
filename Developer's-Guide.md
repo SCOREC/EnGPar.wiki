@@ -24,7 +24,7 @@ Note, the EnGPar multi-graph/Ngraph supports multiple edge types.  Assume for no
 ## Simple hypergraph example
 
 <a href="https://raw.githubusercontent.com/wiki/SCOREC/EnGPar/csrForHypergraph.png">
-<img src="https://raw.githubusercontent.com/wiki/SCOREC/EnGPar/csrForHypergraph.png" width="300">
+<img src="https://raw.githubusercontent.com/wiki/SCOREC/EnGPar/csrForHypergraph.png" width="500">
 </a>
 
 ## Example use of `publicize`
