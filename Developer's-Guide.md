@@ -1,5 +1,9 @@
 # Writing operations on the CSR arrays
 
+## Example of hypergraph construction from a mesh
+
+https://github.com/SCOREC/EnGPar/wiki/Constructing-the-N-graph#vertex-based-partition-of-a-hypergraph-created-from-a-mixed-mesh
+
 ## APIs and Data structures
 
 To access engpar's CSR arrays in the `agi::PNgraph` class use the `publicize` function:
